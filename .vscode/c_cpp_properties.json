@@ -1,0 +1,33 @@
+{
+    "configurations": [
+        {
+            "name": "Win32 (MinGW)",
+            "includePath": [
+                "${workspaceFolder}",
+                "${workspaceFolder}/src/app",
+                "${workspaceFolder}/src/editor",
+                "${workspaceFolder}/src/highlighters",
+                "${workspaceFolder}/src/completers",
+                "${workspaceFolder}/build/debug",
+                "E:/Qt/6.4.0/mingw_64/include",
+                "E:/Qt/6.4.0/mingw_64/include/QtCore",
+                "E:/Qt/6.4.0/mingw_64/include/QtGui",
+                "E:/Qt/6.4.0/mingw_64/include/QtWidgets",
+                "E:/Qt/6.4.0/mingw_64/mkspecs/win32-g++"
+            ],
+            "defines": [
+                "UNICODE",
+                "_UNICODE",
+                "WIN32",
+                "QT_WIDGETS_LIB",
+                "QT_GUI_LIB",
+                "QT_CORE_LIB"
+            ],
+            "compilerPath": "E:/Qt/Tools/mingw1120_64/bin/g++.exe",
+            "cStandard": "c17",
+            "cppStandard": "c++17",
+            "intelliSenseMode": "windows-gcc-x64"
+        }
+    ],
+    "version": 4
+}

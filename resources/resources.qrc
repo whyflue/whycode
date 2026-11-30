@@ -1,0 +1,60 @@
+<RCC>
+    <qresource prefix="/">
+        <!-- Icons -->
+        <file>icons/arrow_closed.png</file>
+        <file>icons/arrow_closed.svg</file>
+        <file>icons/arrow_more.png</file>
+        <file>icons/arrow_more.svg</file>
+        <file>icons/combobox_triangle_closed.svg</file>
+        <file>icons/combobox_triangle_closed_whylightmode.svg</file>
+        <file>icons/combobox_triangle_open.svg</file>
+        <file>icons/combobox_triangle_open_whylightmode.svg</file>
+        <file>icons/corner.png</file>
+        <file>icons/corner.svg</file>
+        <file>icons/icon_close.svg</file>
+        <file>icons/icon_close_hovered.svg</file>
+        <file>icons/icon_close_hovered_whitemode.svg</file>
+        <file>icons/icon_close_whitemode.svg</file>
+        <file>icons/icon_code_selected.svg</file>
+        <file>icons/icon_combobox_arrow.svg</file>
+        <file>icons/icon_combobox_arrow_selected.svg</file>
+        <file>icons/icon_deploy.svg</file>
+        <file>icons/icon_deploy_whitemode.svg</file>
+        <file>icons/icon_donate.svg</file>
+        <file>icons/icon_file.svg</file>
+        <file>icons/icon_minimise.svg</file>
+        <file>icons/icon_minimise_whitemode.svg</file>
+        <file>icons/icon_open.svg</file>
+        <file>icons/icon_open_selected.svg</file>
+        <file>icons/icon_settings.svg</file>
+        <file>icons/icon_settings_selected.svg</file>
+        <file>icons/icon_wclogo.svg</file>
+        <file>icons/menu_off_selection_btn.svg</file>
+        <file>icons/menu_off_selection_btn_selected.svg</file>
+        <file>icons/menu_on_selection_btn.svg</file>
+        <file>icons/menu_on_selection_btn_selected.svg</file>
+        <file>icons/straight.png</file>
+        <file>icons/straight.svg</file>
+
+        <!-- Fonts -->
+        <file>fonts/Rubik-Black.ttf</file>
+        <file>fonts/Rubik-Regular.ttf</file>
+
+        <!-- Syntax themes -->
+        <file>themes/default.xml</file>
+        <file>themes/default_whylightmode.xml</file>
+        <file>themes/psicho.xml</file>
+
+        <!-- Code samples shown in the editor and settings page -->
+        <file>samples/cxx.cpp</file>
+        <file>samples/json.json</file>
+        <file>samples/lua.lua</file>
+        <file>samples/python.py</file>
+        <file>samples/shader.glsl</file>
+        <file>samples/xml.xml</file>
+
+        <!-- Application styles -->
+        <file>styles/default_style.xml</file>
+        <file>styles/whylightmode.qss</file>
+    </qresource>
+</RCC>

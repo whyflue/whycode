@@ -1,0 +1,8 @@
+<RCC>
+    <qresource prefix="/languages">
+        <file>cpp.xml</file>
+        <file>glsl.xml</file>
+        <file>lua.xml</file>
+        <file>python.xml</file>
+    </qresource>
+</RCC>

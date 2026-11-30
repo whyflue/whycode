@@ -1,9 +1,116 @@
-# whycode
-most useless IDE you ever seen
+# WhyCode
 
-made on C++ and Qt6.4 only
-btw i didn't upload build folder and some src files, so this repository is useless ;)
+WhyCode — учебный редактор кода на C++ и Qt 6, написанный как школьный проект для 10 класса. Приложение использует Qt Widgets, собственный безрамочный интерфейс, подсветку синтаксиса, автодополнение и настройки редактора.
 
-i made it just for learning git and hub(and brag my skills at English)
+![Главное окно WhyCode](docs/screenshots/preview.png)
 
-project screenshots in preview folder
+## Возможности
+
+- Подсветка синтаксиса для C++, GLSL, XML, JSON, Lua и Python.
+- Автодополнение для GLSL, Lua и Python (вызывается по `Ctrl+Space`).
+- Автоотступы, замена табов пробелами и автоматическое закрытие скобок.
+- Нумерация строк, подсветка текущей строки, парных скобок и одинаковых слов.
+- Файловый проводник: открытие папки и загрузка файла двойным кликом.
+- Страница настроек: шрифт, размер шрифта, перенос строк, размер таба, скобки, тема, заголовок окна.
+- Тёмная и светлая цветовые схемы (светлая тема пока подключена частично).
+- Собственная панель заголовка и анимированное боковое меню.
+
+## Поддерживаемые языки
+
+| Язык | Подсветка | Автодополнение |
+|------|:---------:|:--------------:|
+| C++ | да | — |
+| GLSL | да | да |
+| XML | да | — |
+| JSON | да | — |
+| Lua | да | да |
+| Python | да | да |
+
+## Быстрый старт
+
+### Qt Creator
+
+1. Откройте файл `WhyCode.pro` в Qt Creator.
+2. Выберите kit **Desktop Qt 6.4.0 MinGW 64-bit** (или другой совместимый Qt 6 kit).
+3. Нажмите **Собрать** и **Запустить**.
+
+### Visual Studio Code
+
+1. Установите расширение **C/C++** (`ms-vscode.cpptools`).
+2. Откройте папку проекта: `code E:\VibeWhyCode`.
+3. Нажмите `Ctrl+Shift+B`, чтобы собрать проект, или `F5`, чтобы собрать и запустить с отладчиком.
+
+Готовые задачи и отладочная конфигурация уже лежат в `.vscode/`. Подробнее — в [docs/BUILD.md](docs/BUILD.md#сборка-в-visual-studio-code).
+
+### Командная строка (Windows, Qt 6.4 + MinGW)
+
+```powershell
+$env:PATH = "E:\Qt\6.4.0\mingw_64\bin;E:\Qt\Tools\mingw1120_64\bin;$env:PATH"
+New-Item -ItemType Directory -Force build | Out-Null
+Set-Location build
+qmake ..\WhyCode.pro -spec win32-g++ "CONFIG+=debug"
+mingw32-make -j4
+.\debug\WhyCode.exe
+```
+
+Подробнее о сборке и типичных ошибках — в [docs/BUILD.md](docs/BUILD.md).
+
+## Структура проекта
+
+```text
+WhyCode/
+├── WhyCode.pro              # qmake-проект
+├── README.md                # это описание
+├── AGENTS.md                # краткая карта проекта для ИИ-агентов
+├── docs/
+│   ├── ARCHITECTURE.md      # устройство приложения
+│   ├── BUILD.md             # сборка и запуск
+│   └── screenshots/         # скриншоты для README
+├── src/
+│   ├── main.cpp             # точка входа
+│   ├── app/                 # окно, страницы, меню, проводник
+│   ├── editor/              # ядро редактора и работа со стилями
+│   ├── highlighters/        # подсветка синтаксиса
+│   └── completers/          # автодополнение
+├── resources/
+│   ├── resources.qrc        # иконки, шрифты, темы, примеры, стили
+│   ├── icons/
+│   ├── fonts/
+│   ├── themes/
+│   ├── languages/           # описания языков + languages.qrc
+│   ├── samples/
+│   └── styles/
+└── legacy/                  # неиспользуемые/экспериментальные файлы
+```
+
+## Где что менять
+
+| Задача | Файлы |
+|--------|-------|
+| Изменить главное окно | `src/app/mainwindow.*`, `src/app/mainwindow.ui` |
+| Изменить страницу редактора | `src/app/qcodepage.*`, `src/app/qcodepage.ui` |
+| Изменить настройки | `src/app/qsettingspage.*`, `src/app/qsettingspage.ui` |
+| Изменить поведение редактора | `src/editor/qcodeeditor.*` |
+| Добавить язык с подсветкой | `src/highlighters/`, `resources/languages/` |
+| Добавить автодополнение | `src/completers/`, `resources/languages/` |
+| Добавить иконку или тему | `resources/icons/`, `resources/themes/` |
+| Добавить пример кода | `resources/samples/` и `src/app/qcodepage.cpp` |
+
+## Известные ограничения
+
+- Кнопка **Run** в редакторе пока сохраняет файл, но не запускает его во внешнем процессе.
+- Кнопка открытия файла внутри `QCodePage` не подключена; файлы открываются через проводник главного окна.
+- Светлая тема и часть старых UI-файлов не используются.
+- Для Lua и Python файлов подсветка по расширению в проводнике не переключается автоматически (язык можно выбрать вручную в настройках).
+- Автотестов пока нет.
+
+## Документация
+
+- [Архитектура](docs/ARCHITECTURE.md)
+- [Сборка и запуск](docs/BUILD.md)
+- [Инструкция для ИИ-агентов](AGENTS.md)
+
+## Ссылки
+
+- Сайт проекта: <https://whycompany.github.io/WhyCode/>
+- Репозиторий: <https://github.com/whyflue/whycode>

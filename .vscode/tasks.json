@@ -1,0 +1,81 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "WhyCode: qmake",
+            "type": "shell",
+            "command": "$env:PATH = 'E:\\Qt\\6.4.0\\mingw_64\\bin;E:\\Qt\\Tools\\mingw1120_64\\bin;' + $env:PATH; New-Item -ItemType Directory -Force '${workspaceFolder}\\build' | Out-Null; Set-Location '${workspaceFolder}\\build'; qmake '${workspaceFolder}\\WhyCode.pro' -spec win32-g++ 'CONFIG+=debug'",
+            "options": {
+                "shell": {
+                    "executable": "powershell.exe",
+                    "args": [
+                        "-NoProfile",
+                        "-ExecutionPolicy",
+                        "Bypass",
+                        "-Command"
+                    ]
+                }
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "WhyCode: build",
+            "type": "shell",
+            "command": "$env:PATH = 'E:\\Qt\\6.4.0\\mingw_64\\bin;E:\\Qt\\Tools\\mingw1120_64\\bin;' + $env:PATH; Set-Location '${workspaceFolder}\\build'; mingw32-make -j4",
+            "options": {
+                "shell": {
+                    "executable": "powershell.exe",
+                    "args": [
+                        "-NoProfile",
+                        "-ExecutionPolicy",
+                        "Bypass",
+                        "-Command"
+                    ]
+                }
+            },
+            "dependsOn": "WhyCode: qmake",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": [
+                "$gcc"
+            ]
+        },
+        {
+            "label": "WhyCode: run",
+            "type": "shell",
+            "command": "$env:PATH = 'E:\\Qt\\6.4.0\\mingw_64\\bin;E:\\Qt\\Tools\\mingw1120_64\\bin;' + $env:PATH; Set-Location '${workspaceFolder}\\build'; .\\debug\\WhyCode.exe",
+            "options": {
+                "shell": {
+                    "executable": "powershell.exe",
+                    "args": [
+                        "-NoProfile",
+                        "-ExecutionPolicy",
+                        "Bypass",
+                        "-Command"
+                    ]
+                }
+            },
+            "dependsOn": "WhyCode: build",
+            "problemMatcher": []
+        },
+        {
+            "label": "WhyCode: clean",
+            "type": "shell",
+            "command": "if (Test-Path '${workspaceFolder}\\build') { Remove-Item '${workspaceFolder}\\build' -Recurse -Force }; New-Item -ItemType Directory -Force '${workspaceFolder}\\build' | Out-Null",
+            "options": {
+                "shell": {
+                    "executable": "powershell.exe",
+                    "args": [
+                        "-NoProfile",
+                        "-ExecutionPolicy",
+                        "Bypass",
+                        "-Command"
+                    ]
+                }
+            },
+            "problemMatcher": []
+        }
+    ]
+}
